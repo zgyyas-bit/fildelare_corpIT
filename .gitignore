@@ -1,0 +1,14 @@
+# Vagrant
+.vagrant/
+
+# Miljövariabler
+.env
+
+# Vim-relaterade filer
+*.swp
+*.swo
+*.swn
+*~
+Session.vim
+*.un~
+
