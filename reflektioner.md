@@ -14,6 +14,18 @@ Till slut testade jag att fildelningen fungerade på alla tre maskiner, även ef
 
 ## Uppgift 2 - Vagrant
 
+Uppgift 2 gick väldigt smidigt och snabbt i jämförelse med den manuella processen i uppgift 1. Den manuella installationen var dock inte helt onödigt, utan gav mig en bättre förståelse för vad Vagrant faktiskt automatiserar och hur mycket den förenklar processen. 
+
+Med hjälp av en vagrantfile kunde jag skapa flera virtuella maskiner och bestämma hur mycket minne, processokraft och vilka IP-adresser de ska ha.
+
+En svårighet som jag stötte på var att min SSH-nyckel från Windows inte var registrerad på GitHub. Detta löste jag genom att lägga till min befintliga publika SSH-nyckel.
+
+Jag valde att använda andra IP-adresser än i uppgift 1 för att undvika IP-problem samt begränsade resurserna för att inte belasta värddatorn i onödan.
+
+Jag har fått en bättre förståelse för Infrastructure as Code (IaC) och hur automatisering kan spara på tid, samtidigt som risken för mänskliga fel minskar och man kan enkelt återskapa infrastrukturen.
+
+Jag använde AI som stöd för felsökning, förståelse av Vagrants som helhet och olika begrepp.
+
 ## Uppgift 3 - Ansible
 
 ## Uppgift 4 - Samba
