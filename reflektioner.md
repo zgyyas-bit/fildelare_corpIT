@@ -6,6 +6,12 @@ jag började uppgiften med att repetera mina tidigare kunskaper inom Git och och
 
 ## Uppgift 1 - NFS
 
+Under denna uppgift har jag lärt mig hur NFS fungerar och hur flera klienter kan dela filer via en gemensam server. Jag har också fått bättre kunskaper om nätverk, IP-adresser, kloning av virtuella maskiner och SSH.
+
+Jag har lärt mig hur man använder brandväggar och filbehörigheter för att göra fildelningen säkrare. Under uppgiftens gång stötte jag på flera svårigheter. Eftersom jag hade klonat klient maskinerna från nfs-server hade alla samma maskinidentitet och SSH-värdnycklar.Jag fick generera nya maskin identiteter och SSH-nycklar för klienterna. När jag installerade Oracle Linux valde jag Minimal install för att spara på diskutrymme och resursanvändning, detta ledde till att vim saknades. jag fick då installera vim med dnf i samtliga 3 maskinerna. Ett annat problem jag stötte på var att klient 1 fick två IP-adresser, vilket jag löste genom att ändra nätverksinställningarna.
+
+Till slut testade jag att fildelningen fungerade på alla tre maskiner, även efter omstart. Jag använde ChatGPT som stöd för att förstå olika begrepp, kommandon och lösa problem under arbetets gång.      
+
 ## Uppgift 2 - Vagrant
 
 ## Uppgift 3 - Ansible
