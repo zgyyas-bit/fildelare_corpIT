@@ -28,5 +28,21 @@ Jag använde AI som stöd för felsökning, förståelse av Vagrants som helhet 
 
 ## Uppgift 3 - Ansible
 
+Medans Vagrant skapade våra maskiner handlade uppgift 3 om att automatisera NFS-konfigurationen på de tre virtuella maskinerna via automatiseringsverktyget Ansible. Ännu en gång, ska vi i denna uppgift automatisera det som vi hade gjort manuellt i uppgift 1. 
+
+Eftersom Ansible behöver en Control Node, en dator som styr andra maskiner (Managed Nodes), valde jag att använda min befintliga Oracle Linux VM (oracle-linux-dba26). Jag hade därmed fyra virtuella maskiner involverade i denna uppgift. Ansible behövde endast installeras på min Control Node.
+
+Sedan konfigurerade jag nätverket genom att lägga till en Host-only-nätverksadapter och tilldela den en IP-adress. Jag skapade även ett SSH-nyckelpar för att möjliggöra automatisk anslutning till de andra maskinerna. 
+
+Nästa steg innebar att skapa en inventory.ini-fil med en lista över de maskiner som Ansible skulle hantera. Jag installerade även extra verktyget ansible.posix för att hantera brandväggar och montering av filsystem.
+
+Därefter skapade jag en playbook som innehöll instruktioner om vad Ansible skulle konfigurera. Slutresultatet blev en automatisk NFS-konfiguration med fungerande fildelning mellan de tre maskinerna. 
+
+Jag kände att den här uppgiften var betydligt mer tidskrävande och utmanande än Vagrant-uppgiften. Den krävde mer förberedelse också i och med att det var ett nytt ämne som vi inte hade gått igenom på lektionerna. De största svårigheterna var portkonflikter och konfigurationen av brandväggen. 
+
+Det viktigaste jag lärde mig från uppgift 3 var nog att automatisering inte alltid innebär mindre arbete. Tvärtom kan den kräva omfattande arbete i början, men när instruktionerna väl är skrivna kan samma arbete upprepas automatiskt. den sparar på tid i längden och minskar risker för mänskligta fel under manuellt arbete.
+
+Jag använde youtube, google och AI som stöd för att förstå Ansible, felsöka problem samt förstå olika kommandon och begrepp.    
+
 ## Uppgift 4 - Samba
 
