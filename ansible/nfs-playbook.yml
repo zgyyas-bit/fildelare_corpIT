@@ -1,0 +1,78 @@
+---
+- name: Installera NFS-paket
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Installera nfs-utils
+      ansible.builtin.dnf:
+        name: nfs-utils
+        state: present
+
+- name: Konfigurera NFS-server
+  hosts: nfs_server
+  become: true
+
+  tasks:
+    - name: Skapa delad NFS-katalog
+      ansible.builtin.file:
+        path: /srv/nfs/shared
+        state: directory
+        owner: vagrant
+        group: vagrant
+        mode: '0770'
+
+    - name: Konfigurera NFS-export
+      ansible.builtin.lineinfile:
+        path: /etc/exports
+        regexp: '^/srv/nfs/shared\s'
+        line: '/srv/nfs/shared 192.168.56.21(rw,sync,root_squash) 192.168.56.22(rw,sync,root_squash)'
+        state: present
+        create: true
+        mode: '0644'
+
+    - name: Starta och aktivera NFS-tjänsten
+      ansible.builtin.systemd:
+        name: nfs-server
+        state: started
+        enabled: true
+
+    - name: Starta brandväggen
+      ansible.builtin.systemd:
+        name: firewalld
+        state: started
+        enabled: true
+
+    - name: Tilldela eth1 zonen internal
+      ansible.posix.firewalld:
+        zone: internal
+        interface: eth1
+        permanent: true
+        immediate: true
+        state: enabled
+
+    - name: Tillåt NFS-trafik
+      ansible.posix.firewalld:
+        zone: internal
+        service: nfs
+        permanent: true
+        immediate: true
+        state: enabled
+
+- name: Konfigurera NFS-klienter
+  hosts: nfs_clients
+  become: true
+
+  tasks:
+    - name: Skapa monteringspunkt
+      ansible.builtin.file:
+        path: /mnt/nfs/shared
+        state: directory
+
+    - name: Montera delad NFS-katalog
+      ansible.posix.mount:
+        path: /mnt/nfs/shared
+        src: "192.168.56.20:/srv/nfs/shared"
+        fstype: nfs
+        opts: defaults,_netdev,nofail,vers=4
+        state: mounted
