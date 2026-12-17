@@ -46,3 +46,17 @@ Jag använde youtube, google och AI som stöd för att förstå Ansible, felsök
 
 ## Uppgift 4 - Samba
 
+Samba var något helt nytt för mig och det var intressant att lära sig hur den fungerar och hur man kan dela filer mellan Linux och Windows, där en gemensam katalog kunde användas både av Linux-klienter via NFS och windows via Samba.
+
+Denna uppgift kändes enklare och mer straighforward än uppgift 3. Det berodde nog på att jag kunde återanvända den befintliga servern och gemensamma katalogen. Jag lärde mig hur  windows kunde komma åt den delade katalogen utan attförsämra säkerheten eller behöva stänga av brandväggen och SELinux.  
+
+Slutligen testade jag hela lösningen efter omstart av datorn, för att bekräfta att allt fungerade som den skulle, vilket det gjorde. 
+
+Jag använde ChatGPT som stöd för konfiguration, felsökning och för att förstå de olika kommandon. 
+
+
+
+
+
+
+
